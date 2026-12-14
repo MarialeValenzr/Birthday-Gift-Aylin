@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feliz cumpleaños, Aylincita</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="portada">
+  <div id="carrusel"></div>
+  <div class="invitacion">
+    <p>Se solicita el honor de su presencia en una velada para celebrar a</p>
+    <h1>Aylincita</h1>
+    <p class="lazo">🎀</p>
+    <p>¡Feliz cumpleaños!</p>
+    <a href="#cartas">Abrir la velada</a>
+  </div>
+</header>
+
+<section id="cartas">
+  <h2>Su correspondencia</h2>
+  <p>Toque un sello para leer la carta.</p>
+  <div id="escritorio"></div>
+</section>
+
+<section id="canciones">
+  <h2>Carnet de baile</h2>
+  <p>Las piezas que le dedicamos.</p>
+  <ol id="lista-canciones"></ol>
+</section>
+
+<section id="baile">
+  <h2>La cajita de baile</h2>
+  <div id="videos" class="rejilla"></div>
+</section>
+
+<section id="razones">
+  <h2>Razones para quererte</h2>
+  <p>Voltee cada tarjeta.</p>
+  <div id="tarjetas" class="rejilla"></div>
+</section>
+
+<section id="final">
+  <h2>Con todo nuestro afecto</h2>
+  <p>Querida Aylin: que este nuevo año le traiga bailes, buenas canciones, código que compile a la primera y personas que la quieran tanto como nosotros.</p>
+  <p>Siempre suyos,</p>
+  <div id="firmas"></div>
+</section>
+
+<dialog id="carta">
+  <div id="carta-texto"></div>
+  <button id="cerrar">Cerrar la carta</button>
+</dialog>
+
+<script src="script.js"></script>
+<script src="amigos/lista.js"></script>
+</body>
+</html>
