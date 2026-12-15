@@ -1,29 +1,64 @@
-# Regalo para Aylincita 🎀
+# 🎀 Regalo de cumpleaños para Aylincita
 
-## Cómo dejar tu parte
-1. `git pull` para traer lo último.
-2. Copia `amigos/ejemplo.js` como `amigos/tunombre.js` (sin espacios ni tildes) y complétalo.
-3. Pon tus archivos en `assets/fotos`, `assets/musica` o `assets/videos`, con tu nombre delante (`ana-1.jpg`).
-4. En `amigos/lista.js` agrega una línea: `'tunombre',`
-5. Abre `index.html` para revisar, luego `git add .`, `git commit -m "Mi parte"` y `git push`.
+¡Deja tu sorpresa en 5 pasos! Es un secreto, no le cuentes. 🤫
 
-## Qué aparece en cada sección
-| Campo | Sección |
-|---|---|
-| fotos | Carrusel de la portada |
-| carta | Su correspondencia |
-| canciones | Carnet de baile |
-| videos | La cajita de baile |
-| razones | Razones para quererte |
-| nombre | Firmas de la felicitación final |
+## Paso 1: Descarga lo último
+```bash
+git pull
+```
 
-## Archivos
-- Formatos: `.jpg`, `.mp3`, `.mp4` (H.264).
+## Paso 2: Guarda tus archivos
+Crea una carpeta con tu nombre (sin espacios ni tildes), por ejemplo `AnaPerez`:
+
+| Qué | Dónde | Formato |
+|---|---|---|
+| Fotos | `assets/fotos/AnaPerez/` | .jpg o .jpeg |
+| Videos | `assets/videos/AnaPerez/` | .mp4 |
+| Canciones | `assets/musica/AnaPerez/` | .mp3 |
+
+## Paso 3: Escribe tu parte
+Abre `amigos/lista.js`, copia esto **al final** y cambia los datos:
+
+```js
+// ================================ ANA ==================================
+agregarAmigo({
+  nombre: 'Ana Pérez',
+  carta: `Escribe aquí tu carta.`,
+  fotos: [
+    'assets/fotos/AnaPerez/foto1.jpg',
+  ],
+  canciones: [
+    { titulo: 'Nombre de la canción', archivo: 'assets/musica/AnaPerez/cancion.mp3' },
+  ],
+  videos: [
+    'assets/videos/AnaPerez/video1.mp4',
+  ],
+  razones: ['Porque...'],
+});
+```
+
+Si no tienes videos o canciones, deja la lista vacía: `videos: [],`
+
+No escribas "Querida Aylin" ni tu firma: la página los pone sola.
+
+## Paso 4: Revisa
+Abre `index.html` con doble clic y busca tu carta, fotos y videos.
+
+## Paso 5: Súbelo
+```bash
+git pull
+git add .
+git commit -m "Parte de Ana"
+git push
+```
+
+## ⚠️ Si algo no aparece
+- El nombre del archivo debe ser **idéntico**, con mayúsculas y extensión (`.JPG` no es `.jpg`).
+- Revisa las comas y comillas de tu bloque. Un error ahí puede ocultar **todo**.
 - Cada archivo debe pesar menos de 10 MB.
-- Los nombres distinguen mayúsculas: `Ana.jpg` no es `ana.jpg`.
-- No subas sorpresas a un repositorio público.
+- Los videos se ven **sin sonido** en la página.
 
-## Publicar (quien administra)
+## Para quien publica
 1. `git pull`
-2. Borra `'ejemplo',` de `amigos/lista.js` cuando ya haya cartas reales.
-3. Arrastra la carpeta al panel del proyecto en Netlify (sección de despliegues).
+2. Arrastra la carpeta del proyecto al panel de Netlify (Deploys).
+3. Abre el enlace en el celular y revisa que todo funcione.

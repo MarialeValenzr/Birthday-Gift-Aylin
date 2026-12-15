@@ -50,7 +50,6 @@ agregarAmigo({
     'assets/videos/AlejandraValenzuela/Ale-Aylin5.mp4',
     'assets/videos/AlejandraValenzuela/Ale-Aylin6.mp4',
     'assets/videos/AlejandraValenzuela/Ale-Aylin7.mp4',
-    'assets/videos/AlejandraValenzuela/Ale-Aylin9.mp4',
   ],
 
   razones: ['Porque eres una personita increíble, con un corazón tan lindo.'],
