@@ -1,19 +1,29 @@
-// Lógica de la página. Para agregar contenido NO hace falta tocar este archivo (ver README.md).
+// ============================= UTILIDADES ============================
 const $ = id => document.getElementById(id);
 const crear = (etiqueta, props = {}, ...hijos) => {
   const el = Object.assign(document.createElement(etiqueta), props);
   el.append(...hijos);
   return el;
 };
+// Acepta 'foto.jpg' o 'assets/fotos/foto.jpg'
+const ruta = (carpeta, f) => f.startsWith('assets/') ? f : 'assets/' + carpeta + '/' + f;
+const botones = (anterior, siguiente) => crear('p', {},
+  crear('button', { textContent: '‹ Anterior', onclick: anterior }), ' ',
+  crear('button', { textContent: 'Siguiente ›', onclick: siguiente }));
 
-// Cada archivo de la carpeta amigos/ llama a esta función
+const album = $('carrusel');
+const caja = $('videos');
+
+// ========================= CONTENIDO DE AMIGOS =======================
 function agregarAmigo(a) {
+  // Fotos
   (a.fotos || []).forEach(foto => {
-    const img = crear('img', { src: 'assets/fotos/' + foto, alt: '' });
-    if (!$('carrusel').children.length) img.className = 'activa';
-    $('carrusel').append(img);
+    const img = crear('img', { src: ruta('fotos', foto), alt: '' });
+    img.dataset.nombre = a.nombre;
+    album.append(img);
   });
 
+  // Cartas
   if (a.carta) {
     const sobre = crear('button', { className: 'sobre' },
       crear('span', { className: 'sello', textContent: a.nombre[0] }), 'De ' + a.nombre);
@@ -25,14 +35,17 @@ function agregarAmigo(a) {
     $('escritorio').append(sobre);
   }
 
+  // Canciones
   (a.canciones || []).forEach(c => $('lista-canciones').append(crear('li', {},
-    crear('div', { textContent: c.titulo + ', de parte de ' + a.nombre }),
-    crear('audio', { controls: true, preload: 'none', src: 'assets/musica/' + c.archivo }))));
+    crear('div', { textContent: (c.titulo || 'Una canción') + ', de parte de ' + a.nombre }),
+    crear('audio', { controls: true, preload: 'none', src: ruta('musica', c.archivo || c) }))));
 
-  (a.videos || []).forEach(v => $('videos').append(crear('figure', {},
-    crear('video', { controls: true, preload: 'metadata', playsInline: true, src: 'assets/videos/' + v }),
+  // Videos (sin sonido)
+  (a.videos || []).forEach(v => caja.append(crear('figure', {},
+    crear('video', { controls: true, muted: true, preload: 'none', playsInline: true, src: ruta('videos', v) }),
     crear('figcaption', { textContent: a.nombre }))));
 
+  // Razones
   (a.razones || []).forEach(razon => {
     const t = crear('button', { className: 'razon', textContent: '🎀' });
     t.onclick = () => {
@@ -42,28 +55,107 @@ function agregarAmigo(a) {
     $('tarjetas').append(t);
   });
 
+  // Firmas
   $('firmas').append(crear('span', { textContent: a.nombre }));
 }
 
-// Carga un archivo por cada nombre de amigos/lista.js, en orden
+// Solo si cada amigo tiene su propio archivo
 function cargarAmigos(nombres) {
   nombres.forEach(n => document.body.append(
     crear('script', { src: 'amigos/' + n + '.js', async: false })));
 }
 
+// =============================== CARTAS ==============================
 $('cerrar').onclick = () => $('carta').close();
 
-// Solo suena una canción o video a la vez
-document.addEventListener('play', e => {
-  document.querySelectorAll('audio, video').forEach(m => m !== e.target && m.pause());
-}, true);
+// ========================== CARRUSEL DE FOTOS ========================
+let actual = 0, reloj;
+const pie = crear('figcaption');
 
-// Carrusel: cambia de foto cada 4 segundos
-let actual = 0;
-setInterval(() => {
-  const fotos = $('carrusel').children;
-  if (fotos.length < 2) return;
+function mostrar(n) {
+  const fotos = album.children;
+  if (!fotos.length) return;
   fotos[actual].classList.remove('activa');
-  actual = (actual + 1) % fotos.length;
+  actual = (n + fotos.length) % fotos.length;
   fotos[actual].classList.add('activa');
-}, 4000);
+  pie.textContent = fotos[actual].dataset.nombre;
+  clearInterval(reloj);
+  reloj = setInterval(() => mostrar(actual + 1), 4000);
+}
+
+const columna = crear('div', { className: 'columna-fotos' });
+album.before(columna);
+columna.append(
+  crear('figure', { id: 'cuadro-fotos' }, album, pie),
+  botones(() => mostrar(actual - 1), () => mostrar(actual + 1)));
+
+// ========================== CARRUSEL DE VIDEOS =======================
+// Carga completo solo el video visible y el siguiente
+function precargar() {
+  caja.querySelectorAll('video').forEach((v, i) => v.preload = i < 2 ? 'auto' : 'none');
+}
+
+function pasar(atras) {
+  if (caja.children.length < 2) return;
+  caja.querySelectorAll('video').forEach(v => v.pause());
+  atras ? caja.prepend(caja.lastElementChild) : caja.append(caja.firstElementChild);
+  precargar();
+}
+
+caja.addEventListener('ended', () => {
+  if (caja.children.length < 2) return;
+  pasar();
+  caja.querySelector('video').play().catch(() => {});
+}, true);
+caja.after(botones(() => pasar(true), () => pasar()));
+
+// =========================== MÚSICA DE FONDO =========================
+const fondo = new Audio('assets/musica/fondo.mp3');
+fondo.loop = true;
+fondo.volume = 0.4;
+let quiereMusica = true;
+
+const boton = crear('button', { id: 'boton-musica', textContent: '♫ Música' });
+document.body.append(boton);
+
+const hayCancion = () => [...document.querySelectorAll('audio')].some(a => !a.paused);
+const sonar = () => {
+  if (quiereMusica && !hayCancion()) fondo.play().catch(() => {});
+};
+
+boton.onclick = () => {
+  quiereMusica = fondo.paused;
+  quiereMusica ? sonar() : fondo.pause();
+};
+
+// Los navegadores exigen un clic antes de reproducir sonido
+document.addEventListener('click', e => {
+  if (e.target !== boton) sonar();
+}, { once: true });
+
+// Una sola canción a la vez, y el fondo calla mientras suena
+document.addEventListener('play', e => {
+  if (e.target.tagName !== 'AUDIO') return;
+  document.querySelectorAll('audio').forEach(a => a !== e.target && a.pause());
+  fondo.pause();
+}, true);
+['pause', 'ended'].forEach(evento => document.addEventListener(evento, e => {
+  if (e.target.tagName === 'AUDIO') setTimeout(sonar, 200);
+}, true));
+
+// ========================= MEZCLAR Y ARRANCAR ========================
+function mezclar(contenedor) {
+  const items = [...contenedor.children];
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  contenedor.append(...items);
+}
+
+// Se ejecuta cuando ya cargó todo lo de tus amigos
+window.addEventListener('load', () => {
+  [album, caja, $('lista-canciones')].forEach(mezclar);
+  mostrar(0);
+  precargar();
+});
