@@ -39,7 +39,7 @@ agregarAmigo({
   ],
 
   canciones: [
-    { titulo: 'Nuestra canción', archivo: 'assets/musica/AlejandraValenzuela/Ale-Aylin1.mp3' },
+    { titulo: 'Friends BTS', archivo: 'assets/musica/AlejandraValenzuela/Friends.mpeg' },
   ],
 
   videos: [

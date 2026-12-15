@@ -82,4 +82,40 @@ dialog[open]{animation:aparecer .6s ease}
 @keyframes mecer{0%,100%{rotate:-5deg}50%{rotate:5deg}}
 @keyframes flotar{50%{translate:0 -10px}}
 
+/* ============================== CELULAR ============================== */
+@media (max-width:600px){
+  body{font-size:1.05rem}
+  section{padding:4.5rem .9rem 3rem}
+  section::after{width:70px;height:70px;top:14px;right:2px}
+  h2{font-size:2.6rem}
+
+  /* Portada */
+  #portada{padding:.5rem}
+  #portada::before{inset:6px;border-width:7px}
+  .invitacion{width:calc(100% - 3rem);margin:1.5rem auto 3rem;padding:1.5rem .8rem 3rem}
+  h1{font-size:15vw}
+  #moño{width:90px}
+  .invitacion::after{width:100px;height:100px;left:-22px;bottom:-35px}
+
+  /* Cartas: dos sobres por fila */
+  #escritorio{gap:1rem}
+  .sobre{width:45%;height:8.5rem;font-size:.9rem}
+  .sello{margin:1.2rem auto .4rem}
+
+  /* Canciones */
+  #lista-canciones{padding:.5rem .9rem}
+
+  /* Fotos y videos */
+  .velada-doble{gap:1rem}
+  .columna-fotos,.columna-videos{flex:0 0 100%}
+  #cuadro-fotos,#videos figure{height:min(30rem,70svh);border-width:8px}
+
+  /* Razones: dos por fila */
+  #tarjetas{gap:1.2rem}
+  .razon{width:43%;min-height:12rem;padding:.6rem}
+  .razon.volteada{font-size:.95rem;border-radius:40px}
+
+  #boton-musica{right:.6rem;bottom:.6rem;padding:.3rem .8rem;font-size:.9rem}
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

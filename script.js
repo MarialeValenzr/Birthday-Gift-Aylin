@@ -110,28 +110,38 @@ caja.addEventListener('ended', () => {
 caja.after(botones(() => pasar(true), () => pasar()));
 
 // =========================== MÚSICA DE FONDO =========================
-const fondo = new Audio('assets/musica/fondo.mp3');
+const VOLUMEN = 0.4;
+const fondo = new Audio('assets/musica/Fondo.mpeg');
 fondo.loop = true;
-fondo.volume = 0.4;
-let quiereMusica = true;
+let quiereMusica = true, fundido;
 
 const boton = crear('button', { id: 'boton-musica', textContent: '♫ Música' });
 document.body.append(boton);
 
 const hayCancion = () => [...document.querySelectorAll('audio')].some(a => !a.paused);
-const sonar = () => {
-  if (quiereMusica && !hayCancion()) fondo.play().catch(() => {});
-};
+
+function sonar() {
+  if (!quiereMusica || hayCancion() || !fondo.paused) return;
+  fondo.volume = 0;
+  fondo.play().then(() => {
+    clearInterval(fundido);
+    fundido = setInterval(() => {
+      fondo.volume = Math.min(VOLUMEN, fondo.volume + 0.02);
+      if (fondo.volume >= VOLUMEN) clearInterval(fundido);
+    }, 200);
+  }).catch(() => {});
+}
 
 boton.onclick = () => {
   quiereMusica = fondo.paused;
   quiereMusica ? sonar() : fondo.pause();
 };
 
-// Los navegadores exigen un clic antes de reproducir sonido
-document.addEventListener('click', e => {
+// Intenta al abrir y, si está bloqueado, con el primer toque o tecla
+sonar();
+['click', 'keydown', 'touchend'].forEach(evento => document.addEventListener(evento, e => {
   if (e.target !== boton) sonar();
-}, { once: true });
+}));
 
 // Una sola canción a la vez, y el fondo calla mientras suena
 document.addEventListener('play', e => {
